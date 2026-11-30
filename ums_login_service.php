@@ -36,7 +36,7 @@ class UmsLoginService extends AFWRoot
                 // die("rafik 1 : $user_name_c, $password");
                 // 1. try Active directory first (if enabled)
                 list($user_connected, $user_not_connected_reason, $info, $login_dbg[]) = UfwLoginUtilities::ldap_login($user_name_c, $password);
-                // die()
+                // if(!$user_connected) die("Site under maintenance please wait ...<!-- ".implode("\n ", $login_dbg)." -->");
                 // 2. try database or golden login after
                 /**
                  * @var array $user_infos
