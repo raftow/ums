@@ -398,10 +398,11 @@ figure {
 }
 
 .form-group:last-child {
-    margin-bottom: 0px;
+    margin-bottom: 20px;
 }
 
-input, select {    
+input,
+select {
     width: 100%;
     display: block;
     border: none;
@@ -409,10 +410,11 @@ input, select {
     padding: 6px 30px;
     font-family: menu;
     box-sizing: border-box;
-    font-size: 19px;    
+    font-size: 19px;
 }
 
-.signin-form input[type=text], .signin-form input[type=password] {
+.signin-form input[type=text],
+.signin-form input[type=password] {
     background-color: #f5d591 !important;
 }
 
@@ -647,7 +649,7 @@ label.valid:after {
     padding-right: 90px;
     border-right: 1px #a2e4d9 solid;
     padding-left: 80px;
-    background-color: #a2e4d9;    
+    background-color: #a2e4d9;
 }
 
 .signin-image {
@@ -763,7 +765,7 @@ label {
     left: 4px;
     top: 50%;
     padding-top: inherit !important;
-    width : auto !important;
+    width: auto !important;
 }
 
 a.signup-image-link {
