@@ -11889,3 +11889,71 @@ try {
 }
 
 // end
+/*
+insert into city set id = 1400, lookup_code = 1400, symbol = 'DH', moe_code = 'DHA', city_name_en = 'Dhahran', city_name = 'الظهران';
+
+update city set  symbol = 'RY', moe_code = 'RUH' where city_name_en = 'Riyadh' or city_name = 'الرياض';
+update city set  symbol = 'JD', moe_code = 'JED' where city_name_en = 'Jeddah' or city_name = 'جدة';
+update city set  symbol = 'MK', moe_code = 'MAK*' where city_name_en = 'Makkah' or city_name = 'مكة المكرمة';
+update city set  symbol = 'MD', moe_code = 'MED' where city_name_en = 'Madinah' or city_name = 'المدينة المنورة';
+update city set  symbol = 'DM', moe_code = 'DMM' where city_name_en = 'Dammam' or city_name = 'الدمام';
+update city set  symbol = 'KH', moe_code = 'DMM*' where city_name_en = 'Al Khobar' or city_name = 'الخبر';
+update city set  symbol = 'DH', moe_code = 'DHA' where city_name_en = 'Dhahran' or city_name = 'الظهران';
+update city set  symbol = 'JB', moe_code = 'QJB' where city_name_en = 'Jubail' or city_name = 'الجبيل';
+update city set  symbol = 'AH', moe_code = 'HOF' where city_name_en = 'Al Ahsa (Hofuf)' or city_name = 'الأحساء';
+update city set  symbol = 'TF', moe_code = 'TIF' where city_name_en = 'Taif' or city_name = 'الطائف';
+update city set  symbol = 'AB', moe_code = 'AHB' where city_name_en = 'Abha' or city_name = 'أبها';
+update city set  symbol = 'KM', moe_code = 'KMX' where city_name_en = 'Khamis Mushait' or city_name = 'خميس مشيط';
+update city set  symbol = 'TB', moe_code = 'TUU' where city_name_en = 'Tabuk' or city_name = 'تبوك';
+update city set  symbol = 'NM', moe_code = 'NUM' where city_name_en = 'NEOM' or city_name = 'نيوم';
+update city set  symbol = 'UL', moe_code = 'ULH' where city_name_en = 'AlUla' or city_name = 'العلا';
+update city set  symbol = 'YB', moe_code = 'YNB' where city_name_en = 'Yanbu' or city_name = 'ينبع';
+update city set  symbol = 'BR', moe_code = 'ELQ' where city_name_en = 'Buraidah' or city_name = 'بريدة';
+update city set  symbol = 'UZ', moe_code = 'ELQ*' where city_name_en = 'Unaizah' or city_name = 'عنيزة';
+update city set  symbol = 'HL', moe_code = 'HAS' where city_name_en = 'Hail' or city_name = 'حائل';
+update city set  symbol = 'JZ', moe_code = 'GIZ' where city_name_en = 'Jazan' or city_name = 'جازان';
+update city set  symbol = 'NJ', moe_code = 'EAM' where city_name_en = 'Najran' or city_name = 'نجران';
+update city set  symbol = 'BH', moe_code = 'ABT' where city_name_en = 'Al Bahah' or city_name = 'الباحة';
+update city set  symbol = 'SK', moe_code = 'AJF' where city_name_en = 'Sakaka (Al Jouf)' or city_name = 'سكاكا';
+update city set  symbol = 'AR', moe_code = 'RAE' where city_name_en = 'Arar' or city_name = 'عرعر';
+update city set  symbol = 'DR', moe_code = 'RUH*' where city_name_en = 'Diriyah' or city_name = 'الدرعية';
+update city set  symbol = 'HB', moe_code = 'HBT' where city_name_en = 'Hafar Al-Batin' or city_name = 'حفر الباطن';
+update city set  symbol = 'KJ', moe_code = 'RUH*' where city_name_en = 'Al Kharj' or city_name = 'الخرج';
+update city set  symbol = 'QT', moe_code = 'DMM*' where city_name_en = 'Qatif' or city_name = 'القطيف';
+update city set  symbol = 'BS', moe_code = 'BHH' where city_name_en = 'Bisha' or city_name = 'بيشة';
+update city set  symbol = 'GR', moe_code = 'URY' where city_name_en = 'Gurayat' or city_name = 'القريات';
+
+
+
+update city set  symbol = 'RY', moe_code = 'RUH', city_name_en = 'Riyadh' where city_name like 'الرياض';
+update city set  symbol = 'JD', moe_code = 'JED', city_name_en = 'Jeddah' where city_name like 'جدة';
+update city set  symbol = 'MK', moe_code = 'MAK*', city_name_en = 'Makkah' where city_name like 'مكة%';
+update city set  symbol = 'MD', moe_code = 'MED', city_name_en = 'Madinah' where city_name like 'المدينة%';
+update city set  symbol = 'DM', moe_code = 'DMM', city_name_en = 'Dammam' where city_name like 'الدمام';
+update city set  symbol = 'KH', moe_code = 'DMM*', city_name_en = 'Al Khobar' where city_name like 'الخبر';
+
+update city set  symbol = 'JB', moe_code = 'QJB', city_name_en = 'Jubail' where city_name like 'الجبيل';
+update city set  symbol = 'AH', moe_code = 'HOF', city_name_en = 'Al Ahsa (Hofuf)' where city_name like 'الأحساء';
+update city set  symbol = 'TF', moe_code = 'TIF', city_name_en = 'Taif' where city_name like 'الطائف';
+update city set  symbol = 'AB', moe_code = 'AHB', city_name_en = 'Abha' where city_name like 'أبها';
+update city set  symbol = 'KM', moe_code = 'KMX', city_name_en = 'Khamis Mushait' where city_name like 'خميس مشيط';
+update city set  symbol = 'TB', moe_code = 'TUU', city_name_en = 'Tabuk' where city_name like 'تبوك';
+update city set  symbol = 'NM', moe_code = 'NUM', city_name_en = 'NEOM' where city_name like 'نيوم';
+update city set  symbol = 'UL', moe_code = 'ULH', city_name_en = 'AlUla' where city_name like 'العلا';
+update city set  symbol = 'YB', moe_code = 'YNB', city_name_en = 'Yanbu' where city_name like 'ينبع';
+update city set  symbol = 'BR', moe_code = 'ELQ', city_name_en = 'Buraidah' where city_name like 'بريدة';
+update city set  symbol = 'UZ', moe_code = 'ELQ*', city_name_en = 'Unaizah' where city_name like 'عنيزة';
+update city set  symbol = 'HL', moe_code = 'HAS', city_name_en = 'Hail' where city_name like 'حائل';
+update city set  symbol = 'JZ', moe_code = 'GIZ', city_name_en = 'Jazan' where city_name like 'جازان';
+update city set  symbol = 'NJ', moe_code = 'EAM', city_name_en = 'Najran' where city_name like 'نجران';
+update city set  symbol = 'BH', moe_code = 'ABT', city_name_en = 'Al Bahah' where city_name like 'الباحة';
+update city set  symbol = 'SK', moe_code = 'AJF', city_name_en = 'Sakaka (Al Jouf)' where city_name like 'سكاكا';
+update city set  symbol = 'AR', moe_code = 'RAE', city_name_en = 'Arar' where city_name like 'عرعر';
+update city set  symbol = 'DR', moe_code = 'RUH*', city_name_en = 'Diriyah' where city_name like 'الدرعية';
+update city set  symbol = 'HB', moe_code = 'HBT', city_name_en = 'Hafar Al-Batin' where city_name like 'حفر الباطن';
+update city set  symbol = 'KJ', moe_code = 'RUH*', city_name_en = 'Al Kharj' where city_name like 'الخرج';
+update city set  symbol = 'QT', moe_code = 'DMM*', city_name_en = 'Qatif' where city_name like 'القطيف';
+update city set  symbol = 'BS', moe_code = 'BHH', city_name_en = 'Bisha' where city_name like 'بيشة';
+update city set  symbol = 'GR', moe_code = 'URY', city_name_en = 'Gurayat' where city_name like 'القريات';
+
+*/

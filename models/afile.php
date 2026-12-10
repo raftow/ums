@@ -28,7 +28,8 @@ class Afile extends AFWObject implements AfwStorable
         }
 
 
-        public function getStoredFileName() {
+        public function getStoredFileName()
+        {
                 return $this->getVal("afile_name");
         }
 
@@ -257,7 +258,6 @@ zoomWindowFadeOut: 1100,
 zoomWindowOffety:-200
 
    });
-   
 </script>
                         ";  // alt='انقر هنا لتحميل الملف'*/
                                 return $img;

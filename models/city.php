@@ -10,36 +10,24 @@
 // MariaDB [".$server_db_prefix."license]> update ".$server_db_prefix."ums.city c set symbol = (select min(symbol) from ".$server_db_prefix."ums.tmp_city c2 where c2.region_id = c.region_id) where symbol is null;
 // alter table ".$server_db_prefix."ums.city add unique index ui(lookup_code);
 // alter table ".$server_db_prefix."ums.city add moe_code varchar(10);
-                
-$file_dir_name = dirname(__FILE__); 
-                
+
+$file_dir_name = dirname(__FILE__);
+
 // old include of afw.php
 
-class City extends AFWObject{
+class City extends AFWObject
+{
 
-        public static $DATABASE		= ""; 
-        public static $MODULE		    = "ums"; 
-        public static $TABLE			= ""; 
+        public static $DATABASE                = "";
+        public static $MODULE                    = "ums";
+        public static $TABLE                        = "";
         public static $DB_STRUCTURE = null;
-	
-	public function __construct(){
-		parent::__construct("city","id","ums");
-                $this->QEDIT_MODE_NEW_OBJECTS_DEFAULT_NUMBER = 15;
-                $this->DISPLAY_FIELD = "city_name";
-                $this->ORDER_BY_FIELDS = "city_name";
-                $this->enableOtherSearch = true;
-                $this->IS_LOOKUP = true; 
-                $this->ignore_insert_doublon = true;
-                $this->UNIQUE_KEY = array('lookup_code');
-                $this->public_display = true;
-                /*
-                $btr_html = AfwRunHelper::show_back_trace();
-                global $city_construcotr_counter;
-                if(!$city_construcotr_counter) $city_construcotr_counter = 0;
-                $city_construcotr_counter++;
-                AfwSession::logHzm("", "city", "city::construcotr[$city_construcotr_counter] : <br>".$btr_html);
-                */
-	}
+
+        public function __construct()
+        {
+                parent::__construct("city", "id", "ums");
+                UmsCityAfwStructure::initInstance($this);
+        }
         /*
         public function instanciated($numInstance)
         {
@@ -48,70 +36,63 @@ class City extends AFWObject{
         }
         */
 
-        public static function loadAll($country_id=0, $where="")
+        public static function loadAll($country_id = 0, $where = "")
         {
-           $obj = new City();
-           $obj->select("avail",'Y');
-           if($country_id) $obj->select("country_id",$country_id);
-           if($where) $obj->where($where);
- 
-           $objList = $obj->loadMany();
- 
-           return $objList;
+                $obj = new City();
+                $obj->select("avail", 'Y');
+                if ($country_id) $obj->select("country_id", $country_id);
+                if ($where) $obj->where($where);
+
+                $objList = $obj->loadMany();
+
+                return $objList;
         }
 
         public static function loadById($id)
         {
-           $obj = new City();
-           if($obj->load($id))
-           {
-                return $obj;
-           }
-           else return null;
+                $obj = new City();
+                if ($obj->load($id)) {
+                        return $obj;
+                } else return null;
         }
-        
-        public static function findCity($lookup_code, $city_name, $region_id, $find_only_by_name=false)
+
+        public static function findCity($lookup_code, $city_name, $region_id, $find_only_by_name = false)
         {
-           $obj = new City();
-           if(!$city_name) throw new AfwRuntimeException("loadByMainIndex : city_name is mandatory field");
- 
-           $obj->select("city_name",$city_name);     
-           if($obj->load())
-           {
-                if($lookup_code) $obj->set("lookup_code",$lookup_code);
-                if($region_id) $obj->set("region_id",$region_id);
-                $obj->activate();
-                return $obj;
-           }
+                $obj = new City();
+                if (!$city_name) throw new AfwRuntimeException("loadByMainIndex : city_name is mandatory field");
 
-           if($find_only_by_name) return null;
+                $obj->select("city_name", $city_name);
+                if ($obj->load()) {
+                        if ($lookup_code) $obj->set("lookup_code", $lookup_code);
+                        if ($region_id) $obj->set("region_id", $region_id);
+                        $obj->activate();
+                        return $obj;
+                }
 
-           if(!$lookup_code) throw new AfwRuntimeException("loadByMainIndex : lookup_code is mandatory field [$lookup_code/$city_name/$region_id]");
-           if(!$region_id) throw new AfwRuntimeException("loadByMainIndex : region_id is mandatory field");
+                if ($find_only_by_name) return null;
 
-           unset($obj);
-           $obj = new City();
-           $obj->select("lookup_code",$lookup_code);
- 
-           if($obj->load())
-           {
-                $obj->set("city_name",$city_name);
-                $obj->set("region_id",$region_id);
-                $obj->activate();
-                return $obj;
-           }
-           else
-           {
-                $obj->set("lookup_code",$lookup_code);
-                $obj->set("city_name",$city_name);
-                $obj->set("region_id",$region_id);
-                $obj->insert();
-                $obj->is_new = true;
-                return $obj;
-           }
- 
+                if (!$lookup_code) throw new AfwRuntimeException("loadByMainIndex : lookup_code is mandatory field [$lookup_code/$city_name/$region_id]");
+                if (!$region_id) throw new AfwRuntimeException("loadByMainIndex : region_id is mandatory field");
+
+                unset($obj);
+                $obj = new City();
+                $obj->select("lookup_code", $lookup_code);
+
+                if ($obj->load()) {
+                        $obj->set("city_name", $city_name);
+                        $obj->set("region_id", $region_id);
+                        $obj->activate();
+                        return $obj;
+                } else {
+                        $obj->set("lookup_code", $lookup_code);
+                        $obj->set("city_name", $city_name);
+                        $obj->set("region_id", $region_id);
+                        $obj->insert();
+                        $obj->is_new = true;
+                        return $obj;
+                }
         }
-        
+
         public function fld_CREATION_USER_ID()
         {
                 return  "id_aut";
@@ -131,7 +112,7 @@ class City extends AFWObject{
         {
                 return  "date_mod";
         }
-        
+
         public function fld_VALIDATION_USER_ID()
         {
                 return  "id_valid";
@@ -141,7 +122,7 @@ class City extends AFWObject{
         {
                 return  "date_valid";
         }
-        
+
         public function fld_VERSION()
         {
                 return  "version";
@@ -154,25 +135,35 @@ class City extends AFWObject{
 
         public function getMyPicture()
         {
-               return "cities/".$this->symbol.".png"; 
+                return "cities/" . $this->getCityCode() . ".png";
         }
 
-        public static function findCityIdFromListOfNames($city_name_arr, $activate_if_found=false)
+        public function getCityCode()
+        {
+                $symbol = $this->getVal("symbol");
+                if ($symbol) return $symbol;
+                $moe_code = $this->getVal("moe_code");
+                if ($moe_code) return $moe_code;
+                $lookup_code = $this->getVal("lookup_code");
+                if ($lookup_code) return $lookup_code;
+
+                return $this->id;
+        }
+
+        public static function findCityIdFromListOfNames($city_name_arr, $activate_if_found = false)
         {
                 $obj = new City();
                 $where_arr = [];
-                foreach($city_name_arr as $city_name)
-                {
+                foreach ($city_name_arr as $city_name) {
                         $where_arr[] = "city_name = _utf8'$city_name'";
                         $where_arr[] = "city_name_en = _utf8'$city_name'";
                 }
-                
-                $where_imploded = "(".implode(" or ", $where_arr).")";
-                $obj->where($where_imploded);           
 
-                if($obj->load())
-                {
-                        if($activate_if_found) $obj->activate();
+                $where_imploded = "(" . implode(" or ", $where_arr) . ")";
+                $obj->where($where_imploded);
+
+                if ($obj->load()) {
+                        if ($activate_if_found) $obj->activate();
                         return $obj->id;
                 }
 
@@ -184,7 +175,7 @@ class City extends AFWObject{
         {
                 global $CITY_ARR;
                 if (!$CITY_ARR) $CITY_ARR = array();
-                
+
                 if ($CITY_ARR[$string]) {
                         $obj_id = $CITY_ARR[$string];
                         $obj_new = false;
@@ -195,28 +186,24 @@ class City extends AFWObject{
                         unset($obj);
                 }
 
-                if(!$obj_id)
-                {
+                if (!$obj_id) {
                         // search for similar arabic words
                         $string_arr = AfwStringHelper::similarArabicWords($string);
                         $obj_id = City::findCityIdFromListOfNames($string_arr);
-                }
-                else
-                {
+                } else {
                         $string_arr = [];
                         $string_arr[] = $string;
                 }
-                
-                if($obj_id)
-                {
-                        $CITY_ARR[$string] = $obj_id;                        
+
+                if ($obj_id) {
+                        $CITY_ARR[$string] = $obj_id;
                 }
-                
+
                 return array($obj_id, $string_arr);
         }
 
 
-        public function beforeDelete($id,$id_replace) 
+        public function beforeDelete($id, $id_replace)
         {
                 return true;
         }

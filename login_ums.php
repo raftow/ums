@@ -68,10 +68,11 @@ $tokens["company-branch"] = $company_branch ? "-" . $company_branch : "";
 
 $logbl = substr(md5($_SERVER["HTTP_USER_AGENT"] . "-" . date("Y-m-d")), 0, 10);
 $uri_module = UfwUrlManager::currentURIModule();
-$xmodule = AfwSession::currentCompanyOrDepartmentCode();
+list($current_branch, $current_branch_explanation) = AfwSession::currentBranchCode();
 $site_name = AfwSession::getCurrentSiteName($lang);
 $tokens["module"] = $uri_module;
-$tokens["xmodule"] = $xmodule;
+$tokens["current_branch"] = $current_branch;
+$tokens["current_branch_explanation"] = $current_branch_explanation;
 $tokens["login_by_sentence"] = AfwLanguageHelper::translateCompanyMessage("You can authenticate by your usual user-name and password", $uri_module, $lang, $company);
 $tokens["login_by"] = AfwLanguageHelper::translateCompanyMessage("User-name", $uri_module, $lang, $company);
 $tokens["password_label"] = AfwLanguageHelper::translateCompanyMessage("password", $uri_module, $lang, $company);

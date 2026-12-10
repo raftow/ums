@@ -92,9 +92,9 @@ class UmsLoginService extends AFWRoot
                 $debugg_after_golden_or_db = AfwSession::config("debugg_after_golden_or_db", true);
                 $debugg_after_session_created = AfwSession::config("debugg_after_session_created", true);
 
-                $x_module_means_company = AfwSession::config("x_module_means_company", false);
+                $take_branch_name_from_server_name = AfwSession::config("take_branch_name_from_server_name", false);
                 $required_modules = AfwSession::config("required_modules", []);
-                // die("dbg x_module_means_company=$x_module_means_company ".AfwSession::log_config());
+                // die("dbg take_branch_name_from_server_name=$take_branch_name_from_server_name ".AfwSession::log_config());
                 $uri_module = UfwUrlManager::currentURIModule();
                 $main_module = AfwSession::config("main_module", "");
 
@@ -168,7 +168,7 @@ class UmsLoginService extends AFWRoot
                                 } else {
                                         $employee_org_id = 0;
                                         if ($email) {
-                                                if ($x_module_means_company and ($main_module != $uri_module) and (!in_array($uri_module, $required_modules))) {
+                                                if ($take_branch_name_from_server_name and ($main_module != $uri_module) and (!in_array($uri_module, $required_modules))) {
 
                                                         // die("trying to find company with hrm code - $uri_module");
                                                         $employeeOrg = Orgunit::loadByHRMCode($uri_module);

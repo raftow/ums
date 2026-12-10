@@ -1921,7 +1921,7 @@ class Module extends UmsObject
             AFWCopyMotor::recurseCopy($source_path . "php/empty", $dest_path . $currmod);
 
             // copy company logo and title
-            AFWCopyMotor::copyFile($dest_path . "client-$company/pic/title-company.png", $dest_path . "client-$company/pic/title-company-$currmod.png");
+            AFWCopyMotor::copyFile($dest_path . "client-$company/logos/title-company.png", $dest_path . "client-$company/logos/title-company-$currmod.png");
         }
 
         if ($update_files) {
@@ -1932,8 +1932,8 @@ class Module extends UmsObject
 
             // no need we should use same logo except if define const CUSTOM_COMPANY_DATA
             // copy company logo and title
-            // AFWCopyMotor::copyFile($source_path."php/client-$company/pic/title-company.png", $dest_path."client-$company/pic/title-company-$currmod.png");
-            // AFWCopyMotor::copyFile($source_path."php/client-$company/pic/logo-company.png", $dest_path."client-$company/pic/logo-company-$currmod.png");
+            // AFWCopyMotor::copyFile($source_path."php/client-$company/logos/title-company.png", $dest_path."client-$company/logos/title-company-$currmod.png");
+            // AFWCopyMotor::copyFile($source_path."php/client-$company/logos/logo-company.png", $dest_path."client-$company/logos/logo-company-$currmod.png");
         }
 
 
@@ -2097,7 +2097,7 @@ class Module extends UmsObject
          public function exportToUAMS($lang="ar")
          {
                $file_dir_name = dirname(__FILE__);
-               // // require_once("$file_dir_name/../ams/xmodule.php");
+               // // require_once("$file_dir_name/../ams/current_branch.php");
                // // require_once("$file_dir_name/../ams/xatable.php");
                $id_this = $this->getId();
                $id_module_type = $this->getVal("id_module_type");
@@ -2133,15 +2133,15 @@ class Module extends UmsObject
                      $module_code = $moduleItem->getVal("module_code");
                      if(!$module_code) $module_code = "module".$moduleId;
                      
-                     $xmodule = Xmodule::loadByMainIndex($xSystem_id, $module_code,true);
-                     $xmodule->set("module_name_ar",$moduleItem->getVal("titre_short"));
-                     $xmodule->set("module_name_en",$moduleItem->getVal("titre_short_en"));
-                     $xmodule->set("module_type_id",$moduleItem->getVal("id_module_type"));
-                     $xmodule->update();
+                     $current_branch = Xmodule::loadByMainIndex($xSystem_id, $module_code,true);
+                     $current_branch->set("module_name_ar",$moduleItem->getVal("titre_short"));
+                     $current_branch->set("module_name_en",$moduleItem->getVal("titre_short_en"));
+                     $current_branch->set("module_type_id",$moduleItem->getVal("id_module_type"));
+                     $current_branch->update();
                      
-                     $allXModules[$xmodule->getId()] = $xmodule;
-                     $xmodule_parent_module_id[$xmodule->getId()] = $moduleItem->getVal("id_module_parent");
-                     $xmodule_id_of_module_id[$moduleId] = $xmodule->getId();
+                     $allXModules[$current_branch->getId()] = $current_branch;
+                     $xmodule_parent_module_id[$current_branch->getId()] = $moduleItem->getVal("id_module_parent");
+                     $xmodule_id_of_module_id[$moduleId] = $current_branch->getId();
                   }   
                }
                

@@ -4,16 +4,18 @@ $config_arr = [
         'ums_application_id' => 18,
         'application_code' => 'ums',
 
-        'x_module_means_company'=>false,
+        'take_branch_name_from_server_name' => false,
 
-        'application_name' => array('ar' => "إدارة الصلاحيات", 
-                                  'en' => "User management",),
+        'application_name' => array(
+                'ar' => "إدارة الصلاحيات",
+                'en' => "User management",
+        ),
 
 
         // APPLICATION SETTINGS
-        'MODE_DEVELOPMENT' => true,      
-        
-        
-        
+        'MODE_DEVELOPMENT' => true,
+
+
+
 
 ];
