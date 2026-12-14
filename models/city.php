@@ -207,4 +207,74 @@ class City extends AFWObject
         {
                 return true;
         }
+
+
+        protected function getPublicMethods()
+        {
+                // $objme = AfwSession::getUserConnected();
+
+                $pbms = array();
+
+
+                $color = 'orange';
+                $title_ar = 'تحديث المسافات بين المدن';
+                $methodName = 'updateCitiesDistances';
+                $pbms[AfwStringHelper::hzmEncode($methodName)] = array(
+                        'METHOD' => $methodName,
+                        'COLOR' => $color,
+                        'LABEL_AR' => $title_ar,
+                        // 'PUBLIC' => true,
+                        'ADMIN-ONLY' => true,
+                        'BF-ID' => '',
+                );
+
+                return $pbms;
+        }
+
+        public function updateCitiesDistances($lang = 'ar')
+        {
+                return self::updateAllCitiesDistances($lang, $this);
+        }
+
+        public static function updateAllCitiesDistances($lang = 'ar', $startCity = null)
+        {
+                $city2List = City::loadAll();
+                if (isset($startCity)) {
+                        $city1List = [];
+                        $city1List[] = $startCity;
+                } else $city1List = $city2List;
+
+                $inserted = 0;
+                $updated = 0;
+
+                foreach ($city1List as $city1Item) {
+                        /**
+                         * @var City $city1Item
+                         */
+                        $lat1 = $city1Item->getVal("latitude");
+                        $long1 = $city1Item->getVal("longitude");
+                        foreach ($city2List as $city2Item) {
+                                if ($city1Item->id != $city2Item->id) {
+                                        /**
+                                         * @var City $city2Item
+                                         */
+                                        $lat2 = $city2Item->getVal("latitude");
+                                        $long2 = $city2Item->getVal("longitude");
+                                        $distanceVolOiseau = AfwGpsHelper::distance($lat1, $long1, $lat2, $long2);
+                                        $obj = CityDistance::loadByMainIndex($city1Item->id, $city2Item->id, true, $distanceVolOiseau);
+                                        if ($distanceVolOiseau <= 50) $city1Item->addInMfk("k50_city_mfk", [$city2Item->id]);
+                                        if ($distanceVolOiseau <= 100) $city1Item->addInMfk("k100_city_mfk", [$city2Item->id]);
+                                        if ($distanceVolOiseau <= 150) $city1Item->addInMfk("k150_city_mfk", [$city2Item->id]);
+                                        if ($distanceVolOiseau <= 200) $city1Item->addInMfk("k200_city_mfk", [$city2Item->id]);
+                                        // if ($city1Item->isChanged()) 
+                                        // if ($distanceVolOiseau <= 200) die("rafik dbg updateAllCitiesDistances for distanceVolOiseau=$distanceVolOiseau" . var_export($city1Item, true));
+                                        if ($obj->is_new) $inserted++;
+                                        else $updated++;
+                                }
+                        }
+                        $city1Item->commit();
+                }
+
+                return ["", "inserted : $inserted updated : $updated"];
+        }
 }

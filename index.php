@@ -2,6 +2,11 @@
 $direct_dir_name = dirname(__FILE__);
 include("$direct_dir_name/ums_start.php");
 $icando = $_GET["icando"];
+$ucd = $_GET["ucd"];
+if ($ucd) {
+    list($err, $inf) = City::updateAllCitiesDistances($lang = 'ar');
+    if ($inf) AfwSession::pushInformation($inf);
+}
 if ($icando) {
     $Main_Page = "icando.php";
     $file_dir_name = dirname(__FILE__);
