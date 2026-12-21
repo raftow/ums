@@ -18,7 +18,7 @@ if ($objme) {
   $myLevel = 999999;
   $myName = "None-authenticated";
   $myId = "0";
-  $r=null;
+  $r = null;
 }
 
 if (!$a) {
@@ -46,7 +46,7 @@ if ($r == "control") {
                                         <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-settings\"></i>
                                       </div>
                                     </div>
-                                    <div class='hzm4-title'>$help_title</div>
+                                    <div class='hlp hzm4-title'>$help_title</div>
                                 </a>
                              </div>";
   $out_scr .= "<div id='menu-item-control-options' class='bf hzm-menu-item hzm3-col l3 m3 $s12'>
@@ -56,7 +56,7 @@ if ($r == "control") {
                                         <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-settings\"></i>
                                       </div>
                                     </div>
-                                    <div class='hzm4-title'>$options_title</div>
+                                    <div class='opt hzm4-title'>$options_title</div>
                                 </a>
                              </div>";
   if ($iamAdmin or AfwSession::config("allow_upload_for_all", false) or ($myLevel <= AfwSession::config("allow_upload_for_level", 999))) {
@@ -67,7 +67,7 @@ if ($r == "control") {
                                               <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-std fa-cloud-upload\"></i>
                                             </div>
                                           </div>
-                                          <div class='hzm4-title'>$upload_files_title</div>
+                                          <div class='uf hzm4-title'>$upload_files_title</div>
                                       </a>
                                   </div>";
   }
@@ -78,7 +78,7 @@ if ($r == "control") {
                                         <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-std fa-user\"></i>
                                       </div>
                                     </div>
-                                    <div class='hzm4-title'>$my_account_title</div>
+                                    <div class='acct hzm4-title'>$my_account_title</div>
                                 </a>
                              </div>        
                              
@@ -92,7 +92,7 @@ if ($r == "control") {
                                      <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-std fa-solid fa-bolt\"></i>
                                    </div>
                                  </div>
-                                 <div class='hzm4-title'>$command_line</div>
+                                 <div class='cmd hzm4-title'>$command_line</div>
                              </a>
                           </div>        
                           
@@ -138,16 +138,20 @@ if ($r == "control") {
           $menu_item_page = $menu_folder_item["page"] . "&r=$r";
           $menu_item_css = $menu_folder_item["css"];
 
-          $out_scr .= "<div id='menu-item-$menu_item_id' class='$menu_item_css hzm-menu-item hzm3-col l3 m3 $s12'>
+          if ($menu_item_title) {
+            $out_scr .= "<div id='menu-item-$menu_item_id' class='$menu_item_css hzm-menu-item hzm3-col l3 m3 $s12'>
                                 <a class='action_lourde hzm3-button hzm3-light-grey hzm3-block' href='$menu_item_page' style='white-space:nowrap;text-decoration:none;margin-top:1px;margin-bottom:1px'>
                                     <div class=\"hzm-width-100 hzm-text-center hzm_margin_bottom \">
                                       <div class=\"hzm-vertical-align hzm-container-center hzm-custom hzm-custom-icon-container only-border border-primary\">
                                         <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-fm hzm-icon-$menu_item_icon\"></i>
                                       </div>
                                     </div>
-                                    <div class='hzm4-title'>$menu_item_title</div>
+                                    <div class='item hzm4-title'>$menu_item_title</div>
                                 </a>
                              </div>";
+          } else {
+            $out_scr .= "<!-- empty menu-item id = $menu_item_id -->";
+          }
         } else {
           $out_scr .= "<!-- NOT-OK => $menu_item_title BFID=$menu_item_id BFL=$menu_item_level < UHL=$myLevel (User=$myName ID=$myId)-->";
         }
@@ -169,7 +173,7 @@ if ($r == "control") {
                                                 <i class=\"hzm-container-center hzm-vertical-align-middle hzm-icon-folder\"></i>
                                               </div>
                                             </div>
-                                            <div class='hzm4-title'>$menu_folder_title</div>
+                                            <div class='folder hzm4-title'>$menu_folder_title</div>
                                           </a>
                                      </div>";
         }
@@ -184,7 +188,6 @@ if ($r == "control") {
   } else {
     $out_scr .= "You are not authenticated";
   }
-
 }
 
 

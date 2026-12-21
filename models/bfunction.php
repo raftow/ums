@@ -916,7 +916,7 @@ class Bfunction extends UmsObject
                                 $currmod = $currmod_obj->getVal("module_code");
                                 $url = "main.php?Main_Page=afw_mode_" . $file_specification . ".php&cl=$cl&currmod=$currmod";
                                 if ($bf_specification and ($bf_specification != "none")) $url .= "&$bf_specification";
-                        } else return "not able to deduce url for this BF because related table with id " . $this->getVal("curr_class_atable_id") . " not found !";
+                        } else throw new AfwRuntimeException("not able to deduce url for this BF because related table with id " . $this->getVal("curr_class_atable_id") . " not found !");
                 } else {
                         $direct_access = $this->is("direct_access");
                         $bf_specification = $this->getVal("bf_specification");
@@ -1482,6 +1482,17 @@ class Bfunction extends UmsObject
                 return $cache;
         }
 
+        public function isClean()
+        {
+                $curr_class_atable_id = $this->getVal("curr_class_atable_id");
+                $curr_class_atableObj = $this->het("curr_class_atable_id");
+
+                // if ($this->id == 104017) die("curr_class_atable_id = $curr_class_atable_id :: curr_class_atableObj = [$curr_class_atableObj/id=$curr_class_atableObj->id]");
+
+                if ($curr_class_atable_id and (!$curr_class_atableObj or ($curr_class_atableObj->id != $curr_class_atable_id))) return false;
+
+                return true;
+        }
 
         public function calcKey_words_found($what = "value")
         {

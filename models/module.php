@@ -736,13 +736,36 @@ class Module extends UmsObject
 
 
 
-    public function getAllBFs()
+    public function getAllBFs($clean = false, $deleteNotClean = false)
     {
+        $thisId = $this->id;
+
         $obj = new Bfunction();
         $obj->select("curr_class_module_id", $this->id);
         $obj->select("avail", "Y");
 
-        return $obj->loadMany();
+        $objBfList = $obj->loadMany();
+
+        // die("getAllBFs(clean=$clean, deleteNotClean=$deleteNotClean) :: for $thisId will process " . count($objBfList) . " BFs");
+
+        if ($clean) {
+            $objBfCleanList = [];
+            /**
+             * @var Bfunction $objBfItem
+             */
+            foreach ($objBfList as $objBfId => $objBfItem) {
+                if ($objBfItem->isClean()) {
+                    $objBfCleanList[$objBfId] = &$objBfItem;
+                    // if ($objBfId == 104017) die("getAllBFs :: BF $objBfId is clean");
+                } elseif ($deleteNotClean) {
+
+                    $ret = $objBfItem->delete();
+                    // if ($objBfId == 104017) die("getAllBFs :: cleaning $objBfId returned [$ret] after cleaned " . count($objBfCleanList) . " BFs");
+                }
+            }
+
+            return $objBfCleanList;
+        } else    return $objBfList;
     }
 
     public function getAllRolesAndSubRoles()
@@ -815,7 +838,7 @@ class Module extends UmsObject
             $source_php .= "\tinclude('previleges/role/$fileName');\n";
         }
 
-        $bfList = $this->getAllBFs();
+        $bfList = $this->getAllBFs(true, true);
         foreach ($bfList as $bfItem) {
             list($bfCache, $fileName, $php_code, $mv_cmd) = UmsManager::genereBfCacheFile($moduleCode, $bfItem, true);
             $mv_cmd_all[] = $mv_cmd;
@@ -2244,7 +2267,7 @@ class Module extends UmsObject
         $all_tbs = $this->getMyAllTables();
         $pagged_arr = array();
         foreach ($all_tbs as $tb_id => $tb_item) {
-            if (!$tb_item->_isEnum()) {
+            if (!$tb_item->sureIs("is_enum")) {
                 $tb_name = $tb_item->valAtable_name();
                 if (file_exists("$file_dir_name/../$cc/$tb_name.php")) {
                     $cl = $tb_item->valClass_name();
