@@ -78,7 +78,7 @@ if (AfwSession::userIsAuthenticated()) {
     $user_OTP = UfwSmsSender::verifyCode();
     AfwSession::setSessionVar("user_OTP", $user_OTP);
     $otp_verify_the_subject = "رمز التحقق";
-    $otp_verify_the_message = $otp_verify_the_subject . " " . $user_OTP;
+    $otp_verify_the_message = $otp_verify_the_subject . " " . $user_OTP. " تواصل معنا "; // هيئة الاتصالات تفرض كلمة في الأخير
 
     $simulate_sms_to_mobile = AfwSession::config("simulate_sms_to_mobile", null);
     $objUser = Auser::loadById($user_id_logged_in);
